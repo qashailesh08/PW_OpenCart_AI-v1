@@ -15,6 +15,7 @@ import {
     TestResult,
     TestStep,
 } from '@playwright/test/reporter';
+import { Buffer } from 'buffer';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -921,7 +922,7 @@ class CustomReporter implements Reporter {
             // Check if this log mentions any step title
             for (let stepIndex = 0; stepIndex < testSteps.length; stepIndex++) {
                 if (stepTitlePatterns[stepIndex].test(log)) {
-                    testSteps[stepIndex].consoleLogs!.push(log);
+                    testSteps[stepIndex].consoleLogs!.push(log); 
                     assignedLogs[logIndex] = true;
                     break;
                 }

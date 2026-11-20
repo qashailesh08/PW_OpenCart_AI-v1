@@ -21,6 +21,7 @@
     },
     "include": [
         "playwright.config.ts",
+        "utils/customReporter.ts",
         "tests/**/*.ts"
     ],
     "exclude": [
