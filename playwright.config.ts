@@ -4,8 +4,10 @@ export default defineConfig({
   timeout: 30 * 1000,   //30000 ms(30 secs)
   testDir: './tests',
   fullyParallel: false,
-  retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  // retries: process.env.CI ? 2 : 0,
+  retries:1,     // Modifeid by Shailesh
+  // workers: process.env.CI ? 1 : undefined,
+  workers:1,     // Modified by SHailesh
   reporter: [
     ['list'],                           // Detailed console output
     //['line'],                         // One-line progress output
