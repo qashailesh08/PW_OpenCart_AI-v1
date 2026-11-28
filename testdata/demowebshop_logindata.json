@@ -1,0 +1,10 @@
+{
+  "validCredentials": {
+    "email": "qa.shailesh08@gmail.com",
+    "password": "shailesh08"
+  },
+  "invalidCredentials": {
+    "email": "qa.shailesh08@gmail.com",
+    "password": "invalid-password"
+  }
+}

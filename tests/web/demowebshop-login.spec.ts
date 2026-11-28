@@ -1,0 +1,26 @@
+import { expect, test } from '@playwright/test';
+import loginData from '../../testdata/demowebshop_logindata.json';
+import { DemoWebShopLoginPage } from '../../pages/DemoWebShopLoginPage';
+
+const appUrl = 'https://demowebshop.tricentis.com/';
+
+test.describe('Demo Web Shop login', () => {
+  test('logs in with valid credentials @smoke', async ({ page }) => {
+    const loginPage = new DemoWebShopLoginPage(page);
+    await loginPage.openLoginPage(appUrl);
+    await loginPage.signIn(loginData.validCredentials.email, loginData.validCredentials.password);
+    await expect(loginPage.logoutLink).toBeVisible();
+  });
+
+  test('rejects invalid credentials @smoke', async ({ page }) => {
+    const loginPage = new DemoWebShopLoginPage(page);
+    await loginPage.openLoginPage(appUrl);
+    await loginPage.signIn(
+      loginData.invalidCredentials.email,
+      loginData.invalidCredentials.password
+    );
+
+    await expect(loginPage.loginError).toBeVisible();
+    await expect(loginPage.loginError).toContainText('Login was unsuccessful');
+  });
+});

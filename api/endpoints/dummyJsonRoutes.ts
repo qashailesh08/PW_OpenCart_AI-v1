@@ -1,0 +1,15 @@
+export const DummyJsonRoutes = {
+  BASE_URL: process.env.DUMMYJSON_BASE_URL ?? 'https://dummyjson.com',
+  AUTH_LOGIN: '/auth/login',
+  PRODUCTS: '/products',
+  PRODUCT_BY_ID: (id: number | string) => `/products/${id}`,
+  PRODUCTS_SEARCH: '/products/search',
+  PRODUCTS_CATEGORIES: '/products/category-list',
+  PRODUCTS_BY_CATEGORY: (category: string) => `/products/category/${encodeURIComponent(category)}`,
+  CARTS: '/carts',
+  CART_BY_ID: (id: number | string) => `/carts/${id}`,
+  CARTS_BY_USER: (userId: number | string) => `/carts/user/${userId}`,
+  ADD_CART: '/carts/add',
+  UPDATE_CART: (id: number | string) => `/carts/${id}`,
+  DELETE_CART: (id: number | string) => `/carts/${id}`,
+} as const;
