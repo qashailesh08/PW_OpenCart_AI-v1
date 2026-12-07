@@ -31,4 +31,6 @@ export class DemoWebShopLoginPage {
     await this.webUtil.inputValue(this.passwordInput, password, 'Login password');
     await this.webUtil.click(this.loginButton, 'Log in button');
   }
+
+  
 }
