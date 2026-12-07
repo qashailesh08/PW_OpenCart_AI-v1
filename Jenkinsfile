@@ -47,48 +47,48 @@ pipeline {
         checkout scm
       }
     }
-    // stage('📦 Install Dependencies') {
-    //   steps {
-    //      powershell 'npm ci'
-    //   }
-    // }
-    // stage('🤖 Install Playwright Browsers & Dependencies') {
-    //   steps {
-    //     powershell 'npx playwright install --with-deps'
-    //     powershell 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
-    //   }
-    // }
+    stage('📦 Install Dependencies') {
+      steps {
+         powershell 'npm ci'
+      }
+    }
+    stage('🤖 Install Playwright Browsers & Dependencies') {
+      steps {
+        powershell 'npx playwright install --with-deps'
+        powershell 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
+      }
+    }
     
-    // stage('▶️ Run Playwright Tests') {
-    //   steps {
-    //     script {
-    //       def suite = params.TEST_SUITE
-    //       def browserFlag = "--project=${params.BROWSER}"
-    //       def modeFlag = params.MODE == 'headed' ? '--headed' : ''
-    //       powershell "npm run ${suite} -- ${browserFlag} ${modeFlag}"
-    //     }
-    //   }
-    // }
-
-stage('📦 Install Dependencies') {
-    steps {
-        bat 'node --version'
-        bat 'npm --version'
-        bat 'npm ci'
+    stage('▶️ Run Playwright Tests') {
+      steps {
+        script {
+          def suite = params.TEST_SUITE
+          def browserFlag = "--project=${params.BROWSER}"
+          def modeFlag = params.MODE == 'headed' ? '--headed' : ''
+          powershell "npm run ${suite} -- ${browserFlag} ${modeFlag}"
+        }
+      }
     }
-}
 
-stage('🤖 Install Playwright Browsers') {
-    steps {
-        bat 'npx playwright install chromium'
-    }
-}
+// stage('📦 Install Dependencies') {
+//     steps {
+//         bat 'node --version'
+//         bat 'npm --version'
+//         bat 'npm ci'
+//     }
+// }
 
-stage('▶️ Run Playwright Tests') {
-    steps {
-        bat 'npx playwright test tests/saucedemo-ui.spec.ts'
-    }
-}
+// stage('🤖 Install Playwright Browsers') {
+//     steps {
+//         bat 'npx playwright install chromium'
+//     }
+// }
+
+// stage('▶️ Run Playwright Tests') {
+//     steps {
+//         bat 'npx playwright test tests/saucedemo-ui.spec.ts'
+//     }
+// }
 
   }
   post {
