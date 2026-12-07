@@ -49,13 +49,16 @@ pipeline {
     }
     stage('📦 Install Dependencies') {
       steps {
-         powershell 'npm ci'
+        //  powershell 'npm ci'
+        bat 'npm ci'
       }
     }
     stage('🤖 Install Playwright Browsers & Dependencies') {
       steps {
-        powershell 'npx playwright install --with-deps'
-        powershell 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
+        // powershell 'npx playwright install --with-deps'
+        // powershell 'Copy-Item .env.example .env -ErrorAction SilentlyContinue'
+        bat 'npx playwright install'
+        bat 'if not exist .env if exist .env.example copy .env.example .env'
       }
     }
     
@@ -65,7 +68,8 @@ pipeline {
           def suite = params.TEST_SUITE
           def browserFlag = "--project=${params.BROWSER}"
           def modeFlag = params.MODE == 'headed' ? '--headed' : ''
-          powershell "npm run ${suite} -- ${browserFlag} ${modeFlag}"
+          // powershell "npm run ${suite} -- ${browserFlag} ${modeFlag}"
+          bat "npm run ${suite} -- ${browserFlag} ${modeFlag}"
         }
       }
     }
@@ -114,7 +118,8 @@ pipeline {
     }
     success {
       script {
-        powershell 'Remove-Item -Recurse -Force allure-results'
+        // powershell 'Remove-Item -Recurse -Force allure-results'
+        bat 'if exist allure-results rmdir /s /q allure-results'
       }
     }
   }
