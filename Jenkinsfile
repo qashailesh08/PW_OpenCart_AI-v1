@@ -125,7 +125,7 @@ pipeline {
                     <p><b>Browser:</b> ${params.BROWSER}</p>
                     <p><a href="${env.BUILD_URL}">Open Jenkins Build</a></p>
                 """,
-                to: 'RECIVER_EMAIL_ADDRESS',
+                to: 'shailesh.patel933582@gmail.com',
                 mimeType: 'text/html'
             )
         }
