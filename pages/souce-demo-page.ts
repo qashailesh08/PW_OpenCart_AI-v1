@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { WebUtil } from '../utils/webutils';
+import { env } from '../config/env';
 export class SouceDemo {
 
     private readonly webUtil: WebUtil;
@@ -23,9 +24,12 @@ export class SouceDemo {
 
     }
 
-    public async openHomePage() {
-        await this.webUtil.openUrl("https://www.saucedemo.com/")
+    // public async openHomePage() {
+    //     await this.webUtil.openUrl("https://www.saucedemo.com/")
 
+    // }
+    public async openHomePage() {
+        await this.webUtil.openUrl(env.saucedemo.baseUrl);
     }
     // Login using valid credentials.
     public async validLogin(user: string, password: string) {
@@ -34,8 +38,19 @@ export class SouceDemo {
         await this.webUtil.click(this.loginButton, "Login Button");
     }
     // Verify successful login and navigation to the products page.
+    // public async productNavigate() {
+    //     this.validLogin("standard_user", "secret_sauce");
+    //     await expect(this.productVI).toHaveText("Products");
+    // }
+    // Logs in with credentials from .env
+    public async loginWithEnvUser() {
+        await this.validLogin(env.saucedemo.username, env.saucedemo.password);
+        console.log(env.saucedemo.hello);
+    }
+
+    // Verify successful login and navigation to the products page.
     public async productNavigate() {
-        this.validLogin("standard_user", "secret_sauce");
+        await this.loginWithEnvUser();
         await expect(this.productVI).toHaveText("Products");
     }
 
@@ -70,9 +85,5 @@ export class SouceDemo {
         await this.webUtil.selectByVisibleText(this.categerys, "Price (high to low)", "Hight to low")
 
     }
-
-
-
-
 
 }
