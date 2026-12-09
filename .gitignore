@@ -15,7 +15,7 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
-config/env.ts/
+/config/env.ts
 #  Reports 
 /reports/
 /allure-results/
