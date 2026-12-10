@@ -1,9 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class ProductCatalogPage {
-  private readonly page: Page;
-  private readonly webUtil: WebUtil;
+export class ProductCatalogPage extends BasePage {
   readonly tableHeading: Locator;
   readonly productTable: Locator;
   readonly productRows: Locator;
@@ -12,8 +10,7 @@ export class ProductCatalogPage {
   readonly activePageLink: Locator;
 
   constructor(page: Page) {
-    this.page = page;
-    this.webUtil = new WebUtil(page);
+    super(page);
     this.tableHeading = page.getByRole('heading', { name: 'Pagination Web Table' });
     this.productTable = page.locator('#productTable');
     this.productRows = this.productTable.locator('tbody tr');

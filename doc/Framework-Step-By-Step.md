@@ -566,7 +566,7 @@ Requirements:
 - After implementation, list the files created or updated and briefly explain the database coverage implemented.
 ```
 
-> **Note:** Page Object classes (`pages/`) and fixtures (`fixtures/`) are not created manually — the coding agent generates them automatically as it builds each test, based on the context supplied in `playwright_mcp_context.md`.
+> **Note:** Browser Page Objects extend the shared `pages/BasePage.ts`. Use Playwright's built-in fixtures by default; add an app-scoped custom fixture only when repeated setup or existing project architecture requires it.
 
 ---
 

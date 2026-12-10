@@ -31,7 +31,8 @@ pipeline {
 
         choice(
             name: 'MODE',
-            choices: ['headless', 'headed'],
+            // choices: ['headless', 'headed'],
+            choices: ['headless', ''],
             description: 'Select execution mode'
         )
     }

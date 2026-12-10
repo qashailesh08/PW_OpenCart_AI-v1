@@ -1,13 +1,12 @@
-import { Locator, Page, BrowserContext } from "@playwright/test";
-import { WebUtil } from "../utils/webutils";
+import type { BrowserContext, Locator, Page } from "@playwright/test";
+import { BasePage } from "./BasePage";
 
-export class HandleWin {
+export class HandleWin extends BasePage {
 
-    private readonly webUtil: WebUtil;
     readonly clickbuton: Locator;
 
     constructor(page: Page) {
-        this.webUtil = new WebUtil(page);
+        super(page);
         this.clickbuton = page.getByText("New Tab");
 
     }
@@ -18,8 +17,8 @@ export class HandleWin {
 
     }
 
-    async handlenewwindow():Promise<void>{
-        this.webUtil.switchToWindowByTitle(,"")
+    async handlenewwindow(context: BrowserContext, expectedTitle: string): Promise<Page> {
+        return this.webUtil.switchToWindowByTitle(context, expectedTitle);
     }
 
 }

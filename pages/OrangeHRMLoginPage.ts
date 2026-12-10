@@ -1,8 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class OrangeHRMLoginPage {
-  private readonly webUtil: WebUtil;
+export class OrangeHRMLoginPage extends BasePage {
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
@@ -10,7 +9,7 @@ export class OrangeHRMLoginPage {
   readonly systemUsersHeading: Locator;
 
   constructor(page: Page) {
-    this.webUtil = new WebUtil(page);
+    super(page);
     this.usernameInput = page.getByPlaceholder('Username');
     this.passwordInput = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login', exact: true });

@@ -52,7 +52,7 @@ The instructions in this file are detailed and deterministic so different AI cod
 
 - **Test runner:** `@playwright/test`
 - **Language:** TypeScript, strict mode (`tsconfig.json`: `strict: true`)
-- **UI pattern:** Page Object Model (POM) under `pages/`, exposed to tests via custom fixtures in `fixtures/pageFixtures.ts`
+- **UI pattern:** Page Object Model (POM) under `pages/`; browser page objects extend `BasePage`. Use Playwright's built-in fixtures by default, with app-scoped custom fixtures only when existing conventions or repeated setup justify them.
 - **API testing:** Playwright's built-in `request` fixture (or `APIRequestContext`) against the REST API under test
 - **Data:** Faker.js random data generation, JSON/CSV/Excel readers, static/fixed test-data helpers
 - **Validation:** JSON-schema validation (e.g. AJV) for API responses, with schemas stored under `api/schemas/`
@@ -129,12 +129,13 @@ The folders below are the **generic target layout**. Not every project needs eve
 ├── api/
 │   ├── endpoints/routes.ts       # Routes constants object (all API endpoints of the app under test)
 │   └── schemas/                  # JSON response/request schemas for schema validation
-├── fixtures/
-│   └── pageFixtures.ts           # Custom fixtures exposing Web page objects (re-exports expect)
-├── pages/                        # Page Object classes (PascalCase, one class per file)
+├── fixtures/                     # Optional app-scoped Playwright fixtures
+├── pages/
+│   ├── BasePage.ts               # Shared Page and WebUtil for browser page objects
+│   └── XxxPage.ts                # Page Object classes (PascalCase, one class per file)
 ├── prompts/                      # Test-scenario prompt file(s) supplied per project (the generation drivers)
 ├── tests/
-│   ├── web/                      # UI tests — use the custom page fixtures
+│   ├── web/                      # UI tests — use built-in page or app-scoped fixtures
 │   ├── api/                      # REST API tests — use the request fixture
 │   └── db/                       # DB-backed tests
 ├── testdata/                     # Data files (JSON / CSV / XLSX) for data-driven tests
@@ -146,7 +147,8 @@ The folders below are the **generic target layout**. Not every project needs eve
 | Artifact                    | Location                       | File naming                                |
 | ---------------------------- | ------------------------------- | ------------------------------------------- |
 | Page Object class            | `pages/`                        | `XxxPage.ts` (PascalCase)                   |
-| Test fixture changes         | `fixtures/pageFixtures.ts`      | add to `PageFixtures` type + `base.extend`  |
+| Shared page behavior         | `pages/BasePage.ts`             | keep only behavior common to browser pages  |
+| Custom test fixture changes  | `fixtures/`                      | use app-scoped `test.extend` when justified |
 | Web test spec                | `tests/web/`                    | `kebab-case.spec.ts`                        |
 | API test spec                | `tests/api/`                    | `kebab-case.spec.ts`                        |
 | DB test spec                 | `tests/db/`                     | `kebab-case.spec.ts`                        |
@@ -168,9 +170,9 @@ Web Test Prompt (scenario)
         ↓
 Application/Page Analysis
         ↓
-Page Objects
+Page Objects (extend BasePage)
         ↓
-Custom Page Fixture
+Optional App-Scoped Fixture
         ↓
 Test Data / Utilities
         ↓
@@ -215,7 +217,7 @@ When a single scenario spans multiple layers (e.g., an action performed via the 
 
 # 6. Web Testing Architecture
 
-Web tests are generated from Web scenarios in the supplied test prompt(s) and MUST follow this exact sequence:
+Web tests are generated from Web scenarios in the supplied test prompt(s) and MUST follow this sequence, adding an app-scoped custom fixture only when justified:
 
 ```text
 Web Test Prompt
@@ -224,9 +226,9 @@ Analyze Web Application
       ↓
 Analyze Required Pages
       ↓
-Create / Update Page Object Classes
+Create / Update Page Object Classes (extend BasePage)
       ↓
-Create / Update Custom Page Fixture
+Add App-Scoped Fixture Only If Needed
       ↓
 Create / Update Test Data
       ↓
@@ -307,28 +309,18 @@ Page Objects should contain:
 
 Avoid putting generic utilities inside Page Objects. See §9 for the exact class conventions.
 
-## Step 4 — Custom Page Fixture
+## Step 4 — Custom Fixtures (When Needed)
 
-The custom page fixture MUST be created or updated **after** the required Page Object classes exist.
+Use Playwright's built-in `page`, `browser`, and `request` fixtures by default. Create or update an app-scoped custom fixture only when the project already uses one or repeated application-specific setup (such as authentication) makes it useful.
 
-Before creating the fixture:
+Before adding a custom fixture:
 
-1. Identify all Page Object classes required by the scenario.
-2. Verify that those classes exist.
-3. Verify their constructors and dependencies.
-4. Then create or update `fixtures/pageFixtures.ts`.
+1. Confirm the setup is repeated and cannot be handled clearly in the test or an existing helper.
+2. Verify every referenced Page Object exists and its constructor is valid.
+3. Keep the fixture scoped to the relevant application and instantiate only the requested dependency.
+4. Do not create a global fixture that imports every Page Object.
 
-The custom fixture exposes the required Page Objects to tests:
-
-```text
-test
- ├── homePage
- ├── loginPage
- ├── <otherPage>
- └── ...
-```
-
-Do not create Page Objects inside the test file — the framework uses a custom Page Fixture. See §10 for the fixture conventions.
+Tests may instantiate a Page Object with the built-in `page` fixture. API tests continue to use Playwright's built-in `request` fixture and do not use `BasePage`.
 
 ## Step 5 — Web Test Data
 
@@ -366,7 +358,7 @@ Web tests should:
 
 - Be readable.
 - Be beginner-friendly.
-- Use the custom page fixture (`fixtures/pageFixtures`).
+- Use Playwright's built-in fixtures by default; use an existing app-scoped custom fixture only when appropriate.
 - Use Page Objects.
 - Avoid duplicated page interaction code.
 - Avoid unnecessary helper functions.
@@ -400,11 +392,12 @@ Never modify application behavior to accommodate an incorrect test.
 
 # 8. Web Test Conventions (`tests/web/`)
 
-- **Import the custom fixtures, never `@playwright/test` directly:** `import { test, expect } from '../../fixtures/pageFixtures'`
+- Use `@playwright/test` built-in fixtures by default. Import an app-scoped custom fixture only when the project already defines one or repeated setup justifies it.
 - Optional JSDoc-style header comment: `Test Case`, `Tags`, `Steps`.
 
 - Test title includes tags: `test('User login test @master @sanity @regression @web', ...)`.
-- Destructure only the page fixtures you need: `async ({ homePage, loginPage, ... })`.
+- Destructure only the built-in or custom fixtures the test needs, such as `async ({ page })`.
+- Instantiate browser Page Objects with the test's `page`, unless a justified custom fixture provides them.
 - Wrap every flow section in `await test.step('N) description', async () => { ... })`.
 - Data comes from a fixed-data helper (e.g. `Helper.getLoginDetails()`), or a random-data utility for random values.
 - Assertions use `expect(...)` (boolean checks from page methods, `toBeTruthy()` / `toBe()` / `toContain(...)`).
@@ -429,26 +422,13 @@ Never modify application behavior to accommodate an incorrect test.
  * 2) ...
  */
 
-// using custom fixtures
-import { test, expect } from '../../fixtures/pageFixtures'
-import { RandomDataUtil } from '../../utils/dataGenerator';
-import { Helper } from '../../utils/helper';
+import { test, expect } from '@playwright/test';
+import { XxxPage } from '../../pages/XxxPage';
 
-test('<Description> test @master @sanity', async ({ homePage, loginPage, myAccountPage }) => {
-    const { email, password } = Helper.getLoginDetails();
-
-    await test.step('1) Navigate to the login page', async () => {
-        await homePage.clickMyAccount();
-        await homePage.clickLogin();
-    });
-
-    await test.step('2) Perform the action', async () => {
-        await loginPage.login(email, password);
-        const isLoggedIn = await myAccountPage.isMyAccountPageExists();
-        expect(isLoggedIn).toBeTruthy();
-    });
-
-    console.log('✅ ✔️ Completed successfully!');
+test('<Description> test @master @sanity', async ({ page }) => {
+    const appPage = new XxxPage(page);
+    await appPage.open();
+    await expect(appPage.heading).toBeVisible();
 });
 ```
 
@@ -457,7 +437,8 @@ test('<Description> test @master @sanity', async ({ homePage, loginPage, myAccou
 # 9. Page Object Class Conventions
 
 - Class name matches the file (`HomePage` in `HomePage.ts`), `export class`.
-- `private readonly page: Page;` plus `private readonly` `Locator` fields.
+- Extend `BasePage` and call `super(page)` in the constructor. Use its protected `page` and `webUtil` members instead of creating duplicates.
+- Keep page-specific `Locator` fields private or readonly according to existing project conventions.
 - A `// Locators` comment block above the locator fields; a `// Initialize locators with CSS selectors` comment in the constructor.
 - Locators come from live page discovery and use `getByRole()` (preferred), `getByText()`, `getByLabel()`, `getByPlaceholder()`, `getByTestId()`, CSS selectors and text-based selectors when nothing better is available.
 - Every public method has a JSDoc comment (`/** ... */`) describing it, with `@param` and `@returns` tags where applicable.
@@ -469,21 +450,17 @@ test('<Description> test @master @sanity', async ({ homePage, loginPage, myAccou
 ### Template
 
 ```ts
-import { Page, Locator, expect } from '@playwright/test';
+import type { Page, Locator } from '@playwright/test';
+import { BasePage } from './BasePage';
 
-export class XxxPage {
-    private readonly page: Page;
-
-    // Locators
+export class XxxPage extends BasePage {
     private readonly txtField: Locator;
     private readonly btnSubmit: Locator;
 
     constructor(page: Page) {
-        this.page = page;
-
-        // Initialize locators with CSS selectors
-        this.txtField = page.locator('#input-field');
-        this.btnSubmit = page.locator('input[value="Submit"]');
+        super(page);
+        this.txtField = this.page.locator('#input-field');
+        this.btnSubmit = this.page.locator('input[value="Submit"]');
     }
 
     /**
@@ -520,34 +497,30 @@ export class XxxPage {
 
 ---
 
-# 10. Custom Fixtures (`fixtures/pageFixtures.ts`)
+# 10. Custom Fixtures (Optional)
 
-- Extend `test as base` from `@playwright/test` with a `PageFixtures` type that maps each fixture name to its page class.
-- The entry-point fixture (typically `homePage`) navigates to the application URL (`process.env.WEB_APP_URL` or the project's configured app-URL variable); every other fixture just does `await use(new XxxPage(page))`.
-- Call `dotenv.config()` at the top and read the app URL from env.
-- Keep a `test.afterEach` cleanup that closes `page` and `context` if not already closed.
-- Re-export `expect` at the bottom: `export { expect } from '@playwright/test';`
+- Use `@playwright/test` built-in fixtures unless an app-scoped custom fixture provides meaningful reuse.
+- If needed, extend `test` with only the page-object or setup fixtures used by that application.
+- Keep environment loading in the existing configuration layer rather than duplicating `dotenv.config()` in fixtures.
+- Let Playwright manage the lifecycle of its built-in `page` and `context` fixtures; do not close them manually in `afterEach`.
 
 ```ts
-type PageFixtures = {
-    homePage: HomePage;
+import { test as base } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+
+type AppFixtures = {
     loginPage: LoginPage;
-    // ... one entry per page object
 };
 
-export const test = base.extend<PageFixtures>({
-    homePage: async ({ page }, use) => {
-        await page.goto(APP_URL);
-        await use(new HomePage(page));
-    },
+export const test = base.extend<AppFixtures>({
     loginPage: async ({ page }, use) => {
         await use(new LoginPage(page));
     },
-    // ...
 });
+export { expect } from '@playwright/test';
 ```
 
-> When a **new page object** is created, it MUST be added here (type + `base.extend` entry) so web tests can consume it via the fixture.
+Do not create a fixture solely to expose every Page Object. Add one only when the application has repeated setup or dependency-injection needs.
 
 ---
 
@@ -848,8 +821,9 @@ The framework layers MUST remain logically separated:
 
 ```text
 Web Testing
+→ BasePage
 → Page Objects
-→ Custom Page Fixture
+→ Optional App-Scoped Fixtures
 → Web Tests
 
 API Testing
@@ -983,9 +957,9 @@ The dependency order is mandatory. If one component depends on another, the depe
 ```text
 Application Analysis
         ↓
-Page Objects
+Page Objects (extend BasePage)
         ↓
-Custom Page Fixture
+Optional App-Scoped Fixture
         ↓
 Test Data / Utilities
         ↓
@@ -1055,8 +1029,8 @@ Before considering a task complete, the AI agent must verify:
 - No duplicate files were unnecessarily created.
 - Imports are correct.
 - Types are correct.
-- Fixtures are correctly wired.
-- Page Objects are correctly connected to fixtures.
+- Custom fixtures are correctly wired when the project needs them.
+- Browser Page Objects extend `BasePage`.
 - Routes are correct.
 - Schemas match actual API responses.
 - Test data is valid.
@@ -1079,7 +1053,7 @@ Before considering a task complete, the AI agent must verify:
 | Multi-step end-to-end web journey | Web test prompt | §8 (steps + `@end-to-end` tag) |
 | Data-driven web test | Web test prompt | §8 + data-reader utility + `@datadriven` |
 | New page object | Web test prompt | §9 Page Object Class Conventions + template |
-| Page fixture wiring | Web scenarios that use page objects | §10 Custom Fixtures (type + `base.extend`) |
+| App-scoped fixture wiring | Repeated app setup or existing fixture architecture | §10 Custom Fixtures (optional `base.extend`) |
 | Simple API resource suite | API test prompt | §17 API Test Conventions + template |
 | Auth API tests | API test prompt | §12 Routes + §17 |
 | JSON-schema validation | API test prompt | §13 Schemas + §17 schema-test pattern |
@@ -1149,7 +1123,7 @@ Playwright + TypeScript
 
 ├── Web Testing
 │   ├── Page Objects
-│   ├── Custom Page Fixtures
+│   ├── Optional App-Scoped Fixtures
 │   ├── Test Data
 │   ├── Utilities
 │   ├── .env

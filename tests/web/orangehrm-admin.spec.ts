@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { OrangeHRMLoginPage } from '../../pages/OrangeHRMLoginPage';
 
 test.describe('OrangeHRM Admin navigation @web', () => {
-  test.skip('logs in and opens Admin @e2e', async ({ page }) => {
+  test('logs in and opens Admin @web, @e2e', async ({ page }) => {
     const loginPage = new OrangeHRMLoginPage(page);
 
     await loginPage.openLoginPage();

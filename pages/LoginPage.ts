@@ -1,8 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class LoginPage {
-  private readonly webUtil: WebUtil;
+export class LoginPage extends BasePage {
   readonly accountMenu: Locator;
   readonly loginMenuItem: Locator;
   readonly wishListLink: Locator;
@@ -20,7 +19,7 @@ export class LoginPage {
   readonly logoutLink: Locator;
 
   constructor(page: Page) {
-    this.webUtil = new WebUtil(page);
+    super(page);
     this.accountMenu = page.locator('a.dropdown-toggle[title="My Account"]');
     this.loginMenuItem = page.getByRole('link', { name: 'Login', exact: true });
     this.wishListLink = page.getByRole('link', { name: 'Wish List (0)' });

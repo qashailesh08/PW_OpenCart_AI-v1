@@ -1,13 +1,13 @@
 import { test } from '@playwright/test';
 import { SouceDemo } from '../../pages/souce-demo-page';
 
-test('TC01 Valid Login @sanity', async ({ page }) => {
+test('TC01 Valid Login @web, @sanity', async ({ page }) => {
   const sauce = new SouceDemo(page);
   await sauce.openHomePage();
   await sauce.loginWithEnvUser();
 });
 
-test('TC02 Verify successful login and navigation to products page @sanity', async ({ page }) => {
+test('TC02 Verify successful login and navigation to products page @web, @sanity', async ({ page }) => {
   const sauce = new SouceDemo(page);
   await sauce.openHomePage();
   await sauce.productNavigate();

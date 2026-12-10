@@ -20,7 +20,7 @@ async function expectAllProductsUnchecked(catalog: ProductCatalogPage): Promise<
 }
 
 test.describe('Product catalog browsing and selection @web', () => {
-  test('shows product details and unchecked selections on page 1 @e2e', async ({ page }) => {
+  test('shows product details and unchecked selections on page 1 @web,@e2e', async ({ page }) => {
     const catalog = new ProductCatalogPage(page);
     await catalog.open();
 
@@ -44,7 +44,7 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectAllProductsUnchecked(catalog);
   });
 
-  test('navigates through the final catalog page and returns to page 1 @e2e', async ({ page }) => {
+  test('navigates through the final catalog page and returns to page 1 @web,@e2e', async ({ page }) => {
     const catalog = new ProductCatalogPage(page);
     await catalog.open();
     await expect(catalog.activePageLink).toHaveText('1');
@@ -69,7 +69,7 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectProductRowsToHaveIds(catalog, [1, 2, 3, 4, 5]);
   });
 
-  test('selects and deselects the Smartphone product @e2e', async ({ page }) => {
+  test('selects and deselects the Smartphone product @web, @e2e', async ({ page }) => {
     const catalog = new ProductCatalogPage(page);
     await catalog.open();
     await expectProductRowsToHaveIds(catalog, [1, 2, 3, 4, 5]);
@@ -91,7 +91,7 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectAllProductsUnchecked(catalog);
   });
 
-  test('selects multiple products independently on page 4 @e2e', async ({ page }) => {
+  test('selects multiple products independently on page 4 @web, @e2e', async ({ page }) => {
     const catalog = new ProductCatalogPage(page);
     await catalog.open();
     await catalog.goToPage(4);

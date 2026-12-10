@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import { env } from '../../config/env';
 import { expect, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { SauceDemoInventoryPage } from '../../pages/SauceDemoInventoryPage';
 import { SauceDemoLoginPage } from '../../pages/SauceDemoLoginPage';
 import { expectOrderTotal, expectProductSort } from '../../utils/ecommerceAssertions';
 
-const baseUrl = process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com';
+
 
 // function configuredCredentials(): { username: string; password: string } {
 //   const { SAUCEDEMO_USERNAME: username, SAUCEDEMO_PASSWORD: password } = process.env;
@@ -21,59 +21,59 @@ const baseUrl = process.env.SAUCEDEMO_BASE_URL ?? 'https://www.saucedemo.com';
 async function signIn(page: import('@playwright/test').Page): Promise<void> {
   const loginPage = new SauceDemoLoginPage(page);
   // const { username, password } = configuredCredentials();
-  await loginPage.open(baseUrl);
-  await loginPage.login("standard_user", "secret_sauce");
+  await loginPage.open(env.saucedemo.baseUrl);
+  await loginPage.login(env.saucedemo.username, env.saucedemo.password);
   await expect(page).toHaveURL(/\/inventory\.html$/);
 }
 
 test.describe('SauceDemo authentication @web', () => {
-  test('logs in with configured credentials and opens the inventory', async ({ page }) => {
+  test('logs in with configured credentials and opens the inventory @web', async ({ page }) => {
     await signIn(page);
     await expect(new SauceDemoInventoryPage(page).heading).toBeVisible();
   });
 
-  test('rejects invalid credentials with the application error', async ({ page }) => {
+  test('rejects invalid credentials with the application error @web', async ({ page }) => {
     const loginPage = new SauceDemoLoginPage(page);
-    await loginPage.open(baseUrl);
+    await loginPage.open(env.saucedemo.baseUrl);
     await loginPage.login('invalid-test-user', 'invalid-test-password');
 
     await expect(loginPage.errorMessage).toHaveText(
       'Epic sadface: Username and password do not match any user in this service'
     );
-    await expect(page).toHaveURL(baseUrl + '/');
+    await expect(page).toHaveURL(env.saucedemo.baseUrl + '/');
   });
 
-  test('validates a blank username', async ({ page }) => {
+  test('validates a blank username @web', async ({ page }) => {
     const loginPage = new SauceDemoLoginPage(page);
-    await loginPage.open(baseUrl);
+    await loginPage.open(env.saucedemo.baseUrl);
     await loginPage.login('', 'any-password');
 
     await expect(loginPage.errorMessage).toHaveText('Epic sadface: Username is required');
   });
 
-  test('validates a blank password', async ({ page }) => {
+  test('validates a blank password @web', async ({ page }) => {
  
 
     const loginPage = new SauceDemoLoginPage(page);
-    await loginPage.open(baseUrl);
+    await loginPage.open(env.saucedemo.baseUrl);
     await loginPage.login("standard_user", '');
 
     await expect(loginPage.errorMessage).toHaveText('Epic sadface: Password is required');
   });
 
-  test('logs out and prevents direct access to inventory', async ({ page }) => {
+  test('logs out and prevents direct access to inventory @web', async ({ page }) => {
     await signIn(page);
     await new SauceDemoInventoryPage(page).logout();
 
-    await expect(page).toHaveURL(baseUrl + '/');
+    await expect(page).toHaveURL(env.saucedemo.baseUrl + '/');
     await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
 
-    await page.goto(new URL('/inventory.html', baseUrl).toString());
-    await expect(page).toHaveURL(baseUrl + '/');
+    await page.goto(new URL('/inventory.html', env.saucedemo.baseUrl).toString());
+    await expect(page).toHaveURL(env.saucedemo.baseUrl + '/');
     await expect(new SauceDemoLoginPage(page).loginButton).toBeVisible();
   });
 
-  test('keeps the authenticated session after refreshing inventory', async ({ page }) => {
+  test('keeps the authenticated session after refreshing inventory @web', async ({ page }) => {
     await signIn(page);
     await page.reload();
 
@@ -81,7 +81,7 @@ test.describe('SauceDemo authentication @web', () => {
     await expect(new SauceDemoInventoryPage(page).heading).toBeVisible();
   });
 
-  test('saves and reuses authenticated Playwright storage state', async ({ browser, page }) => {
+  test('saves and reuses authenticated Playwright storage state @web', async ({ browser, page }) => {
     await signIn(page);
     const stateDirectory = path.resolve(process.cwd(), 'playwright', '.auth');
     const statePath = path.join(stateDirectory, 'saucedemo.json');
@@ -91,7 +91,7 @@ test.describe('SauceDemo authentication @web', () => {
     const authenticatedContext = await browser.newContext({ storageState: statePath });
     try {
       const authenticatedPage = await authenticatedContext.newPage();
-      await authenticatedPage.goto(new URL('/inventory.html', baseUrl).toString());
+      await authenticatedPage.goto(new URL('/inventory.html', env.saucedemo.baseUrl).toString());
       await expect(authenticatedPage).toHaveURL(/\/inventory\.html$/);
       await expect(new SauceDemoInventoryPage(authenticatedPage).heading).toBeVisible();
     } finally {
@@ -101,7 +101,7 @@ test.describe('SauceDemo authentication @web', () => {
 });
 
 test.describe('SauceDemo product listing @web', () => {
-  test('displays products with names and prices', async ({ page }) => {
+  test('displays products with names and prices @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     const products = await inventory.getProducts();
@@ -132,7 +132,7 @@ test.describe('SauceDemo product listing @web', () => {
 });
 
 test.describe('SauceDemo cart management @web', () => {
-  test('adds multiple products, verifies details, and removes an item', async ({ page }) => {
+  test('adds multiple products, verifies details, and removes an item @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');
@@ -151,7 +151,7 @@ test.describe('SauceDemo cart management @web', () => {
     await expect(cart.cartItems.first()).toContainText('Sauce Labs Bike Light');
   });
 
-  test('preserves cart items across refresh and navigation', async ({ page }) => {
+  test('preserves cart items across refresh and navigation @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');
@@ -169,7 +169,7 @@ test.describe('SauceDemo cart management @web', () => {
     await expect(new SauceDemoCartPage(page).cartItems).toHaveCount(2);
   });
 
-  test('does not add the same product a second time from the inventory', async ({ page }) => {
+  test('does not add the same product a second time from the inventory @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');
@@ -182,7 +182,7 @@ test.describe('SauceDemo cart management @web', () => {
 });
 
 test.describe('SauceDemo checkout @web', () => {
-  test('reports required customer information errors', async ({ page }) => {
+  test('reports required customer information errors @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');
@@ -202,7 +202,7 @@ test.describe('SauceDemo checkout @web', () => {
     await expect(checkout.errorMessage).toHaveText('Error: Postal Code is required');
   });
 
-  test('checks line items and totals, then completes the purchase', async ({ page }) => {
+  test('checks line items and totals, then completes the purchase @web', async ({ page }) => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');

@@ -121,7 +121,7 @@ class CustomReporter implements Reporter {
     private config!: FullConfig;
     private startTime: Date = new Date();
     private endTime: Date = new Date();
-    private outputFile: string = 'custom-report/index.html';
+    private outputFile: string = 'custom-report/appResults.html';
     private runId: string = '';
     private testStepsMap: Map<string, StepData[]> = new Map();
     private testStartTimeMap: Map<string, number> = new Map();
@@ -1057,7 +1057,7 @@ class CustomReporter implements Reporter {
     </div>
 
     <footer class="report-footer">
-        <p>Designed by <a href="https://pavanonlinetrainings.com" target="_blank"> Pavan</a> @ <a href="https://youtube.com/@sdetpavan/" target="_blank">SDET-QA</a></p>
+        <p>Designed by <a>Shailesh</a>@<a>SDET-QA</a></p>
     </footer>
 
     <script>

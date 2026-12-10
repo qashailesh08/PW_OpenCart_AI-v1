@@ -1,8 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class SauceDemoCheckoutPage {
-  private readonly webUtil: WebUtil;
+export class SauceDemoCheckoutPage extends BasePage {
   readonly firstName: Locator;
   readonly lastName: Locator;
   readonly postalCode: Locator;
@@ -16,7 +15,7 @@ export class SauceDemoCheckoutPage {
   readonly confirmation: Locator;
 
   constructor(page: Page) {
-    this.webUtil = new WebUtil(page);
+    super(page);
     this.firstName = page.locator('[data-test="firstName"]');
     this.lastName = page.locator('[data-test="lastName"]');
     this.postalCode = page.locator('[data-test="postalCode"]');

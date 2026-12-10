@@ -4,15 +4,15 @@ import { DemoWebShopLoginPage } from '../../pages/DemoWebShopLoginPage';
 
 const appUrl = 'https://demowebshop.tricentis.com/';
 
-test.describe('Demo Web Shop login', () => {
-  test('logs in with valid credentials @smoke', async ({ page }) => {
+test.describe('Demo Web Shop login @web', () => {
+  test('logs in with valid credentials @web, @smoke', async ({ page }) => {
     const loginPage = new DemoWebShopLoginPage(page);
     await loginPage.openLoginPage(appUrl);
     await loginPage.signIn(loginData.validCredentials.email, loginData.validCredentials.password);
     await expect(loginPage.logoutLink).toBeVisible();
   });
 
-  test('rejects invalid credentials @smoke', async ({ page }) => {
+  test('rejects invalid credentials @web, @smoke', async ({ page }) => {
     const loginPage = new DemoWebShopLoginPage(page);
     await loginPage.openLoginPage(appUrl);
     await loginPage.signIn(

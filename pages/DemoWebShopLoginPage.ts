@@ -1,8 +1,7 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class DemoWebShopLoginPage {
-  private readonly webUtil: WebUtil;
+export class DemoWebShopLoginPage extends BasePage {
   readonly loginLink: Locator;
   readonly emailInput: Locator;
   readonly passwordInput: Locator;
@@ -11,7 +10,7 @@ export class DemoWebShopLoginPage {
   readonly logoutLink: Locator;
 
   constructor(page: Page) {
-    this.webUtil = new WebUtil(page);
+    super(page);
     this.loginLink = page.getByRole('link', { name: 'Log in', exact: true });
     this.emailInput = page.getByLabel('Email:');
     this.passwordInput = page.getByLabel('Password:');

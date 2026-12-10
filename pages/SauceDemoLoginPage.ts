@@ -1,15 +1,15 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
+import { env } from '../config/env';
 
-export class SauceDemoLoginPage {
-  private readonly webUtil: WebUtil;
+export class SauceDemoLoginPage extends BasePage {
   readonly username: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
 
-  constructor(private readonly page: Page) {
-    this.webUtil = new WebUtil(page);
+  constructor(page: Page) {
+    super(page);
     this.username = page.getByRole('textbox', { name: 'Username' });
     this.password = page.getByRole('textbox', { name: 'Password' });
     this.loginButton = page.getByRole('button', { name: 'Login' });
@@ -17,7 +17,7 @@ export class SauceDemoLoginPage {
   }
 
   async open(baseUrl: string): Promise<void> {
-    await this.webUtil.openUrl(baseUrl);
+    await this.webUtil.openUrl(env.saucedemo.baseUrl);
   }
 
   async login(username: string, password: string): Promise<void> {

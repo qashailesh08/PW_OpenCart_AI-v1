@@ -5,7 +5,7 @@ import { LoginPage } from '../../pages/LoginPage';
 const appUrl = process.env.WEB_APP_URL ?? 'http://localhost/opencartsite/';
 
 test.describe('Customer sign in @web', () => {
-  test('signs in with configured customer credentials @e2e', async ({ page }) => {
+  test('signs in with configured customer credentials @web,@e2e', async ({ page }) => {
     const email = process.env.OPENCART_EMAIL ?? process.env.APP_EMAIL;
     const password = process.env.OPENCART_PASSWORD ?? process.env.APP_PASSWORD;
 

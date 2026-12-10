@@ -1,9 +1,8 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 import { env } from '../config/env';
-export class SouceDemo {
+export class SouceDemo extends BasePage {
 
-    private readonly webUtil: WebUtil;
     readonly username: Locator;
     readonly password: Locator;
     readonly loginButton: Locator;
@@ -13,7 +12,7 @@ export class SouceDemo {
     readonly categerys: Locator;
 
     constructor(page: Page) {
-        this.webUtil = new WebUtil(page);
+        super(page);
         this.username = page.locator("//input[@id='user-name']");
         this.password = page.locator("//input[@id='password']");
         this.loginButton = page.locator("//input[@id='login-button']");

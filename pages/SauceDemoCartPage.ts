@@ -1,14 +1,13 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
-export class SauceDemoCartPage {
-  private readonly webUtil: WebUtil;
+export class SauceDemoCartPage extends BasePage {
   readonly heading: Locator;
   readonly cartItems: Locator;
   readonly checkoutButton: Locator;
 
-  constructor(private readonly page: Page) {
-    this.webUtil = new WebUtil(page);
+  constructor(page: Page) {
+    super(page);
     this.heading = page.getByText('Your Cart', { exact: true });
     this.cartItems = page.locator('[data-test="inventory-item"]');
     this.checkoutButton = page.getByRole('button', { name: 'Checkout' });

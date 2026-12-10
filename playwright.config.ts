@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: './tests',
   fullyParallel: false,
   // retries: process.env.CI ? 2 : 0,
-  retries:1,     // Modifeid by Shailesh
+  retries:0,     // Modifeid by Shailesh
   // workers: process.env.CI ? 1 : undefined,
   workers:1,     // Modified by SHailesh
   reporter: [
@@ -23,9 +23,9 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless: process.env.CI ? true : false,
+    headless: true,
     viewport: { width: 1280, height: 720 }, // Set default viewport size for consistency
-    ignoreHTTPSErrors: true, // Ignore SSL errors if necessary
+    ignoreHTTPSErrors: true, // Ignore SSL errors if necessary .{for real project make it d}
     permissions: ['geolocation'], // Set necessary permissions for geolocation-based tests
   },
   //grep: /@master/,

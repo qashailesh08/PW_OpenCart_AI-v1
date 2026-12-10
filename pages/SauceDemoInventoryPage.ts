@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { WebUtil } from '../utils/webutils';
+import { BasePage } from './BasePage';
 
 export interface InventoryProduct {
   name: string;
@@ -13,8 +13,7 @@ export type InventorySort =
   | 'Price (low to high)'
   | 'Price (high to low)';
 
-export class SauceDemoInventoryPage {
-  private readonly webUtil: WebUtil;
+export class SauceDemoInventoryPage extends BasePage {
   readonly heading: Locator;
   readonly productCards: Locator;
   readonly sortSelect: Locator;
@@ -22,8 +21,8 @@ export class SauceDemoInventoryPage {
   readonly menuButton: Locator;
   readonly logoutLink: Locator;
 
-  constructor(private readonly page: Page) {
-    this.webUtil = new WebUtil(page);
+  constructor(page: Page) {
+    super(page);
     this.heading = page.getByText('Products', { exact: true });
     this.productCards = page.locator('[data-test="inventory-item"]');
     this.sortSelect = page.getByRole('combobox', { name: 'Sort products' });
