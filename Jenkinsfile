@@ -41,6 +41,7 @@ pipeline {
     NODE_ENV = 'test'
     CI = '1'
   }
+  
   stages {
     stage('🔄 Checkout') {
       steps {
