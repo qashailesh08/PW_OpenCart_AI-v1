@@ -25,33 +25,36 @@ function optional(key: string, fallback = ''): string {
 export const env = {
   runtime: {
     get testEnv() { return optional('TEST_ENV', 'QA'); },
-    get author()  { return optional('TEST_AUTHOR', 'QA'); },
+    get author() { return optional('TEST_AUTHOR', 'Shailesh Kumar'); },
   },
 
   saucedemo: {
-    get baseUrl()  { return required('SAUCEDEMO_BASE_URL'); },
+    get baseUrl() { return required('SAUCEDEMO_BASE_URL'); },
     get username() { return required('SAUCEDEMO_USERNAME'); },
     get password() { return required('SAUCEDEMO_PASSWORD'); },
-    get textread(){return required('SAUCEDEMO_HELLO');},
+    // get textread(){return required('SAUCEDEMO_HELLO');},
+    get textread() {
+      return required('SAUCEDEMO_HELLO');
+    }
   },
 
   opencart: {
-    get baseUrl()  { return required('WEB_APP_URL'); },
-    get email()    { return optional('OPENCART_EMAIL') || required('APP_EMAIL'); },
+    get baseUrl() { return required('WEB_APP_URL'); },
+    get email() { return optional('OPENCART_EMAIL') || required('APP_EMAIL'); },
     get password() { return optional('OPENCART_PASSWORD') || required('APP_PASSWORD'); },
   },
 
   dummyjson: {
-    get baseUrl()  { return required('DUMMYJSON_BASE_URL'); },
+    get baseUrl() { return required('DUMMYJSON_BASE_URL'); },
     get username() { return required('DUMMYJSON_USERNAME'); },
     get password() { return required('DUMMYJSON_PASSWORD'); },
   },
 
   db: {
-    get host()     { return required('DB_HOST'); },
-    get port()     { return Number(optional('DB_PORT', '3306')); },
-    get user()     { return required('DB_USER'); },
+    get host() { return required('DB_HOST'); },
+    get port() { return Number(optional('DB_PORT', '3306')); },
+    get user() { return required('DB_USER'); },
     get password() { return optional('DB_PASSWORD'); },
-    get name()     { return required('DB_NAME'); },
+    get name() { return required('DB_NAME'); },
   },
 };
