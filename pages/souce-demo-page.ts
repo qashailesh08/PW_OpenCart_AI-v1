@@ -22,10 +22,6 @@ export class SouceDemo extends BasePage {
         this.categerys = page.locator("//select[@class='product_sort_container']");
 
     }
-
-    // public async openHomePage() {
-    //     await this.webUtil.openUrl("https://www.saucedemo.com/")
-
     // }
     public async openHomePage() {
         await this.webUtil.openUrl(env.saucedemo.baseUrl);
@@ -36,15 +32,10 @@ export class SouceDemo extends BasePage {
         await this.webUtil.inputValue(this.password, password, "Password");
         await this.webUtil.click(this.loginButton, "Login Button");
     }
-    // Verify successful login and navigation to the products page.
-    // public async productNavigate() {
-    //     this.validLogin("standard_user", "secret_sauce");
-    //     await expect(this.productVI).toHaveText("Products");
-    // }
     // Logs in with credentials from .env
     public async loginWithEnvUser() {
         await this.validLogin(env.saucedemo.username, env.saucedemo.password);
-        console.log(env.saucedemo.hello);
+        console.log(env.saucedemo.textread);
     }
 
     // Verify successful login and navigation to the products page.

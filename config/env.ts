@@ -32,7 +32,7 @@ export const env = {
     get baseUrl()  { return required('SAUCEDEMO_BASE_URL'); },
     get username() { return required('SAUCEDEMO_USERNAME'); },
     get password() { return required('SAUCEDEMO_PASSWORD'); },
-    get hello(){return required('SAUCEDEMO_HELLO');},
+    get textread(){return required('SAUCEDEMO_HELLO');},
   },
 
   opencart: {
