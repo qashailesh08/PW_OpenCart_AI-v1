@@ -35,7 +35,7 @@ export class SouceDemo extends BasePage {
     // Logs in with credentials from .env
     public async loginWithEnvUser() {
         await this.validLogin(env.saucedemo.username, env.saucedemo.password);
-
+  
     }
 
     // Verify successful login and navigation to the products page.
