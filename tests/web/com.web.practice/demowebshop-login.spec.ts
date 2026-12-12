@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
-import loginData from '../../testdata/demowebshop_logindata.json';
-import { DemoWebShopLoginPage } from '../../pages/DemoWebShopLoginPage';
+import loginData from '../../../testdata/demowebshop_logindata.json';
+import { DemoWebShopLoginPage } from '../../../pages/com.web.practice/DemoWebShopLoginPage';
 
 const appUrl = 'https://demowebshop.tricentis.com/';
 

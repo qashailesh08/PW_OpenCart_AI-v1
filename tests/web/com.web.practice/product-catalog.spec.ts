@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { ProductCatalogPage } from '../../pages/ProductCatalogPage';
+import { ProductCatalogPage } from '../../../pages/com.web.practice/ProductCatalogPage';
 
 const firstPageProducts = [
   { id: 1, name: 'Smartphone', price: '$10.99' },

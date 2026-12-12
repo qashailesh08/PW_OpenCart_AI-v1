@@ -1,12 +1,12 @@
-import { env } from '../../config/env';
+import { env } from '../../../config/env';
 import { expect, test } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { SauceDemoCartPage } from '../../pages/SauceDemoCartPage';
-import { SauceDemoCheckoutPage } from '../../pages/SauceDemoCheckoutPage';
-import { SauceDemoInventoryPage } from '../../pages/SauceDemoInventoryPage';
-import { SauceDemoLoginPage } from '../../pages/SauceDemoLoginPage';
-import { expectOrderTotal, expectProductSort } from '../../utils/ecommerceAssertions';
+import { SauceDemoCartPage } from '../../../pages/com.sauce/SauceDemoCartPage';
+import { SauceDemoCheckoutPage } from '../../../pages/com.sauce/SauceDemoCheckoutPage';
+import { SauceDemoInventoryPage } from "../../../pages/com.sauce/SauceDemoInventoryPage";
+import { SauceDemoLoginPage } from '../../../pages/com.sauce/SauceDemoLoginPage';
+import { expectOrderTotal, expectProductSort } from '../../../utils/ecommerceAssertions';
 
 
 
@@ -52,7 +52,7 @@ test.describe('SauceDemo authentication @web', () => {
   });
 
   test('validates a blank password @web', async ({ page }) => {
- 
+
 
     const loginPage = new SauceDemoLoginPage(page);
     await loginPage.open(env.saucedemo.baseUrl);
@@ -206,7 +206,7 @@ test.describe('SauceDemo checkout @web', () => {
     await signIn(page);
     const inventory = new SauceDemoInventoryPage(page);
     await inventory.addProduct('Sauce Labs Backpack');
-  await inventory.addProduct('Sauce Labs Bike Light');
+    await inventory.addProduct('Sauce Labs Bike Light');
     await inventory.openCart();
     await new SauceDemoCartPage(page).beginCheckout();
 

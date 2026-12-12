@@ -1,5 +1,5 @@
 import type { BrowserContext, Locator, Page } from "@playwright/test";
-import { BasePage } from "./BasePage";
+import { BasePage } from '../../pages/com.base/BasePage';
 
 export class HandleWin extends BasePage {
 

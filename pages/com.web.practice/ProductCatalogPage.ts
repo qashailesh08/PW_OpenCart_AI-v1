@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
+import { BasePage } from '../com.base/BasePage';
 
 export class ProductCatalogPage extends BasePage {
   readonly tableHeading: Locator;

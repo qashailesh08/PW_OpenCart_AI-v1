@@ -1,6 +1,6 @@
 import type { Locator, Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { env } from '../config/env';
+import { BasePage } from '../../pages/com.base/BasePage';
+import { env } from '../../config/env';
 
 export class SauceDemoLoginPage extends BasePage {
   readonly username: Locator;

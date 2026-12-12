@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { BasePage } from './BasePage';
-import { env } from '../config/env';
+import { BasePage } from '../com.base/BasePage';
+import { env } from '../../config/env';
 export class SouceDemo extends BasePage {
 
     readonly username: Locator;

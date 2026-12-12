@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { expect, test } from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import{LoginPage} from "../../../pages/com.web.practice/LoginPage";
 
 const appUrl = process.env.WEB_APP_URL ?? 'http://localhost/opencartsite/';
 

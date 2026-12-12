@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import { SouceDemo } from '../../pages/souce-demo-page';
+import { SouceDemo } from '../../../pages/com.sauce/souce-demo-page';
 
 test('TC01 Valid Login @web, @sanity', async ({ page }) => {
   const sauce = new SouceDemo(page);

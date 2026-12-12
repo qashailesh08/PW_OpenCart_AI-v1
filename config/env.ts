@@ -53,4 +53,17 @@ export const env = {
     get password() { return optional('DB_PASSWORD'); },
     get name() { return required('DB_NAME'); },
   },
+
+  banner: {
+    get bnurl() { return required('BANNERBUZZ_BASE_URL'); },
+    get bnemail() { return required('BANNERBUZZ_GUEST_EMAIL'); },
+    get bnfirstname() { return optional('BANNERBUZZ_FIRST_NAME'); },
+    get bnlastname() { return optional('BANNERBUZZ_LAST_NAME'); },
+    get bnphone() { return optional('BANNERBUZZ_PHONE'); },
+    get bnaddress() { return optional('BANNERBUZZ_ADDRESS'); },
+    get bncity() { return optional('BANNERBUZZ_CITY'); },
+    get bnstate() { return optional('BANNERBUZZ_STATE'); },
+    get bnpcode() { return optional('BANNERBUZZ_POSTCODE'); },
+    get bncountry() { return optional('BANNERBUZZ_COUNTRY'); },
+  }
 };
