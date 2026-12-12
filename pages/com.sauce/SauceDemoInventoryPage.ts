@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export interface InventoryProduct {
@@ -21,8 +21,8 @@ export class SauceDemoInventoryPage extends BasePage {
   readonly menuButton: Locator;
   readonly logoutLink: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.heading = page.getByText('Products', { exact: true });
     this.productCards = page.locator('[data-test="inventory-item"]');
     this.sortSelect = page.getByRole('combobox', { name: 'Sort products' });
@@ -32,7 +32,7 @@ export class SauceDemoInventoryPage extends BasePage {
   }
 
   async sortBy(option: InventorySort): Promise<void> {
-    await this.webUtil.selectByVisibleText(this.sortSelect, option, 'Product sort');
+    await this.webutil.selectByVisibleText(this.sortSelect, option, 'Product sort');
   }
 
   async getProducts(): Promise<InventoryProduct[]> {
@@ -49,20 +49,20 @@ export class SauceDemoInventoryPage extends BasePage {
 
   async addProduct(name: string): Promise<void> {
     const productCard = this.productCards.filter({ hasText: name });
-    await this.webUtil.click(productCard.getByRole('button', { name: 'Add to cart' }), `Add ${name}`);
+    await this.webutil.click(productCard.getByRole('button', { name: 'Add to cart' }), `Add ${name}`);
   }
 
   async removeProduct(name: string): Promise<void> {
     const productCard = this.productCards.filter({ hasText: name });
-    await this.webUtil.click(productCard.getByRole('button', { name: 'Remove' }), `Remove ${name}`);
+    await this.webutil.click(productCard.getByRole('button', { name: 'Remove' }), `Remove ${name}`);
   }
 
   async openCart(): Promise<void> {
-    await this.webUtil.click(this.cartButton, 'Shopping cart');
+    await this.webutil.click(this.cartButton, 'Shopping cart');
   }
 
   async logout(): Promise<void> {
-    await this.webUtil.click(this.menuButton, 'Open menu');
-    await this.webUtil.click(this.logoutLink, 'Logout');
+    await this.webutil.click(this.menuButton, 'Open menu');
+    await this.webutil.click(this.logoutLink, 'Logout');
   }
 }

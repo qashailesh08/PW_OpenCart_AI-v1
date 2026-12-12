@@ -5,20 +5,20 @@ export class HandleWin extends BasePage {
 
     readonly clickbuton: Locator;
 
-    constructor(page: Page) {
-        super(page);
+    constructor(page: Page,context:BrowserContext) {
+        super(page,context);
         this.clickbuton = page.getByText("New Tab");
 
     }
 
     async openpage(): Promise<void> {
-        await this.webUtil.openUrl("https://testautomationpractice.blogspot.com/");
-        await this.webUtil.click(this.clickbuton, "new tabs");
+        await this.webutil.openUrl("https://testautomationpractice.blogspot.com/");
+        await this.webutil.click(this.clickbuton, "new tabs");
 
     }
 
     async handlenewwindow(context: BrowserContext, expectedTitle: string): Promise<Page> {
-        return this.webUtil.switchToWindowByTitle(context, expectedTitle);
+        return this.webutil.switchToWindowByTitle(context, expectedTitle);
     }
 
 }

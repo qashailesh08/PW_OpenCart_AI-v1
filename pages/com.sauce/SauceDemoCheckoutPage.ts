@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export class SauceDemoCheckoutPage extends BasePage {
@@ -14,8 +14,8 @@ export class SauceDemoCheckoutPage extends BasePage {
   readonly finishButton: Locator;
   readonly confirmation: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context :BrowserContext) {
+    super(page,context);
     this.firstName = page.locator('[data-test="firstName"]');
     this.lastName = page.locator('[data-test="lastName"]');
     this.postalCode = page.locator('[data-test="postalCode"]');
@@ -30,16 +30,16 @@ export class SauceDemoCheckoutPage extends BasePage {
   }
 
   async fillCustomerInformation(firstName: string, lastName: string, postalCode: string): Promise<void> {
-    await this.webUtil.inputValue(this.firstName, firstName, 'First name');
-    await this.webUtil.inputValue(this.lastName, lastName, 'Last name');
-    await this.webUtil.inputValue(this.postalCode, postalCode, 'Postal code');
+    await this.webutil.inputValue(this.firstName, firstName, 'First name');
+    await this.webutil.inputValue(this.lastName, lastName, 'Last name');
+    await this.webutil.inputValue(this.postalCode, postalCode, 'Postal code');
   }
 
   async continueToOverview(): Promise<void> {
-    await this.webUtil.click(this.continueButton, 'Continue checkout');
+    await this.webutil.click(this.continueButton, 'Continue checkout');
   }
 
   async finishOrder(): Promise<void> {
-    await this.webUtil.click(this.finishButton, 'Finish order');
+    await this.webutil.click(this.finishButton, 'Finish order');
   }
 }

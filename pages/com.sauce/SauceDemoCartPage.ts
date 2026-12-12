@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export class SauceDemoCartPage extends BasePage {
@@ -6,8 +6,8 @@ export class SauceDemoCartPage extends BasePage {
   readonly cartItems: Locator;
   readonly checkoutButton: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context: BrowserContext) {
+    super(page,context);
     this.heading = page.getByText('Your Cart', { exact: true });
     this.cartItems = page.locator('[data-test="inventory-item"]');
     this.checkoutButton = page.getByRole('button', { name: 'Checkout' });
@@ -15,10 +15,10 @@ export class SauceDemoCartPage extends BasePage {
 
   async removeProduct(name: string): Promise<void> {
     const product = this.cartItems.filter({ hasText: name });
-    await this.webUtil.click(product.getByRole('button', { name: 'Remove' }), `Remove ${name} from cart`);
+    await this.webutil.click(product.getByRole('button', { name: 'Remove' }), `Remove ${name} from cart`);
   }
 
   async beginCheckout(): Promise<void> {
-    await this.webUtil.click(this.checkoutButton, 'Checkout');
+    await this.webutil.click(this.checkoutButton, 'Checkout');
   }
 }

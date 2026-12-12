@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export class LoginPage extends BasePage {
@@ -18,8 +18,8 @@ export class LoginPage extends BasePage {
   readonly orderHistoryLink: Locator;
   readonly logoutLink: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.accountMenu = page.locator('a.dropdown-toggle[title="My Account"]');
     this.loginMenuItem = page.getByRole('link', { name: 'Login', exact: true });
     this.wishListLink = page.getByRole('link', { name: 'Wish List (0)' });
@@ -48,15 +48,15 @@ export class LoginPage extends BasePage {
   }
 
   async openLoginPage(url: string): Promise<void> {
-    await this.webUtil.openUrl(url);
-    await this.webUtil.click(this.accountMenu, 'My Account menu');
-    await this.webUtil.click(this.loginMenuItem, 'Login menu item');
-    await this.webUtil.waitForVisibility(this.emailInput, 'Login email field');
+    await this.webutil.openUrl(url);
+    await this.webutil.click(this.accountMenu, 'My Account menu');
+    await this.webutil.click(this.loginMenuItem, 'Login menu item');
+    await this.webutil.waitForVisibility(this.emailInput, 'Login email field');
   }
 
   async signIn(email: string, password: string): Promise<void> {
-    await this.webUtil.inputValue(this.emailInput, email, 'Login email');
-    await this.webUtil.inputValue(this.passwordInput, password, 'Login password');
-    await this.webUtil.click(this.loginButton, 'Login button');
+    await this.webutil.inputValue(this.emailInput, email, 'Login email');
+    await this.webutil.inputValue(this.passwordInput, password, 'Login password');
+    await this.webutil.click(this.loginButton, 'Login button');
   }
 }

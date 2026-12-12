@@ -20,8 +20,8 @@ async function expectAllProductsUnchecked(catalog: ProductCatalogPage): Promise<
 }
 
 test.describe('Product catalog browsing and selection @web', () => {
-  test('shows product details and unchecked selections on page 1 @web,@e2e', async ({ page }) => {
-    const catalog = new ProductCatalogPage(page);
+  test('shows product details and unchecked selections on page 1 @web,@e2e', async ({ page ,context}) => {
+    const catalog = new ProductCatalogPage(page,context);
     await catalog.open();
 
     await expect(catalog.tableHeading).toBeVisible();
@@ -44,8 +44,8 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectAllProductsUnchecked(catalog);
   });
 
-  test('navigates through the final catalog page and returns to page 1 @web,@e2e', async ({ page }) => {
-    const catalog = new ProductCatalogPage(page);
+  test('navigates through the final catalog page and returns to page 1 @web,@e2e', async ({ page ,context}) => {
+    const catalog = new ProductCatalogPage(page,context);
     await catalog.open();
     await expect(catalog.activePageLink).toHaveText('1');
 
@@ -69,8 +69,8 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectProductRowsToHaveIds(catalog, [1, 2, 3, 4, 5]);
   });
 
-  test('selects and deselects the Smartphone product @web, @e2e', async ({ page }) => {
-    const catalog = new ProductCatalogPage(page);
+  test('selects and deselects the Smartphone product @web, @e2e', async ({ page ,context}) => {
+    const catalog = new ProductCatalogPage(page,context);
     await catalog.open();
     await expectProductRowsToHaveIds(catalog, [1, 2, 3, 4, 5]);
     await expectAllProductsUnchecked(catalog);
@@ -91,8 +91,8 @@ test.describe('Product catalog browsing and selection @web', () => {
     await expectAllProductsUnchecked(catalog);
   });
 
-  test('selects multiple products independently on page 4 @web, @e2e', async ({ page }) => {
-    const catalog = new ProductCatalogPage(page);
+  test('selects multiple products independently on page 4 @web, @e2e', async ({ page ,context}) => {
+    const catalog = new ProductCatalogPage(page,context);
     await catalog.open();
     await catalog.goToPage(4);
     await expectProductRowsToHaveIds(catalog, [16, 17, 18, 19, 20]);

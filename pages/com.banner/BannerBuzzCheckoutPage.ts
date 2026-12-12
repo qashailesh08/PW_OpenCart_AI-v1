@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export interface BannerBuzzAddress {
@@ -28,8 +28,8 @@ export class BannerBuzzCheckoutPage extends BasePage {
   readonly orderSummary: Locator;
   readonly termsLink: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.checkoutHeading = page.getByRole('heading', { name: 'Checkout As Guest' });
     this.email = page.locator('input[name="email"]');
     this.emailError = page.locator('[class*="error"], [role="alert"]').filter({ hasText: /email/i }).first();
@@ -47,33 +47,33 @@ export class BannerBuzzCheckoutPage extends BasePage {
   }
 
   async submitOrder(): Promise<void> {
-    await this.webUtil.click(this.placeOrder, 'Place Your Order');
+    await this.webutil.click(this.placeOrder, 'Place Your Order');
   }
 
   async fillEmail(email: string): Promise<void> {
-    await this.webUtil.inputValue(this.email, email, 'Guest email');
+    await this.webutil.inputValue(this.email, email, 'Guest email');
   }
 
   async fillGuestAddress(address: BannerBuzzAddress): Promise<void> {
-    await this.webUtil.inputValue(this.firstName, address.firstName, 'First name');
-    await this.webUtil.inputValue(this.lastName, address.lastName, 'Last name');
-    await this.webUtil.jsFill(this.phone, address.phone, 'Mobile number');
-    await this.webUtil.inputValue(this.address, address.address, 'Address');
-    await this.webUtil.inputValue(this.city, address.city, 'City');
-    await this.webUtil.inputValue(this.postcode, address.postcode, 'ZIP code');
-    await this.webUtil.selectByValue(this.state, address.state, 'State');
-    await this.webUtil.selectByValue(this.country, address.country, 'Country');
+    await this.webutil.inputValue(this.firstName, address.firstName, 'First name');
+    await this.webutil.inputValue(this.lastName, address.lastName, 'Last name');
+    await this.webutil.jsFill(this.phone, address.phone, 'Mobile number');
+    await this.webutil.inputValue(this.address, address.address, 'Address');
+    await this.webutil.inputValue(this.city, address.city, 'City');
+    await this.webutil.inputValue(this.postcode, address.postcode, 'ZIP code');
+    await this.webutil.selectByValue(this.state, address.state, 'State');
+    await this.webutil.selectByValue(this.country, address.country, 'Country');
   }
 
   async selectShipping(method: string): Promise<void> {
-    await this.webUtil.check(
+    await this.webutil.check(
       this.page.getByRole('radio', { name: new RegExp(method, 'i') }),
       `${method} shipping`
     );
   }
 
   async selectPayment(method: string): Promise<void> {
-    await this.webUtil.jsClick(
+    await this.webutil.jsClick(
       this.page.getByText(method, { exact: true }).first(),
       `${method} payment`
     );

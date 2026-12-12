@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Page, BrowserContext } from '@playwright/test';
 import { env } from '../../../config/env';
 import { BannerBuzzBasePage } from '../../../pages/com.banner/BannerBuzzBasePage';
 import { BannerBuzzHomePage } from '../../../pages/com.banner/BannerBuzzHomePage';
@@ -11,24 +11,24 @@ import { BannerBuzzCheckoutPage } from '../../../pages/com.banner/BannerBuzzChec
 
 
 
-async function configureBannerAndOpenCart(page: Page): Promise<BannerBuzzCartPage> {
-  const productPage = new BannerBuzzProductPage(page);
+async function configureBannerAndOpenCart(page: Page,context:BrowserContext): Promise<BannerBuzzCartPage> {
+  const productPage = new BannerBuzzProductPage(page,context);
   await productPage.open(env.banner.bnurl);
   await productPage.selectStandardSize('3x2');
   await productPage.selectSingleSided();
   await productPage.selectHangingOption('banner_metal_grommets');
   await productPage.setQuantity(2);
   await productPage.skipDesignAndAddToCart();
-  return new BannerBuzzCartPage(page);
+  return new BannerBuzzCartPage(page,context);
 }
 
 test.describe('BannerBuzz Core User Operations @web', () => {
-  test('Search for a product and open a matching result @web', async ({ page }) => {
-    const homePage = new BannerBuzzHomePage(page);
+  test('Search for a product and open a matching result @web', async ({ page ,context}) => {
+    const homePage = new BannerBuzzHomePage(page,context);
     await homePage.open(env.banner.bnurl);
     await homePage.search('Custom Vinyl Banners');
 
-    const searchPage = new BannerBuzzSearchPage(page);
+    const searchPage = new BannerBuzzSearchPage(page,context);
     await expect(searchPage.heading).toBeVisible();
 
     const productPage = await searchPage.openFirstProduct();
@@ -38,12 +38,12 @@ test.describe('BannerBuzz Core User Operations @web', () => {
     await expect(searchPage.heading).toBeVisible();
   });
 
-  test('Browse categories and reach a product through navigation @web', async ({ page }) => {
-    const homePage = new BannerBuzzHomePage(page);
+  test('Browse categories and reach a product through navigation @web', async ({ page ,context}) => {
+    const homePage = new BannerBuzzHomePage(page,context);
     await homePage.open(env.banner.bnurl);
     await homePage.openBanners();
 
-    const categoryPage = new BannerBuzzCategoryPage(page);
+    const categoryPage = new BannerBuzzCategoryPage(page,context);
     await expect(categoryPage.bannersBreadcrumb).toBeVisible();
     await categoryPage.openVinylBanners();
     await expect(categoryPage.vinylBannersBreadcrumb).toBeVisible();
@@ -55,8 +55,8 @@ test.describe('BannerBuzz Core User Operations @web', () => {
     await expect(categoryPage.homeLink).toBeVisible();
   });
 
-  test('Configure a custom vinyl banner and add it to the cart @web', async ({ page }) => {
-    const productPage = new BannerBuzzProductPage(page);
+  test('Configure a custom vinyl banner and add it to the cart @web', async ({ page,context }) => {
+    const productPage = new BannerBuzzProductPage(page,context);
     await productPage.open(env.banner.bnurl);
     await productPage.selectCustomSize('3', '2');
     await productPage.selectSingleSided();
@@ -64,13 +64,13 @@ test.describe('BannerBuzz Core User Operations @web', () => {
     await productPage.setQuantity(2);
     await productPage.skipDesignAndAddToCart();
 
-    const cartPage = new BannerBuzzCartPage(page);
+    const cartPage = new BannerBuzzCartPage(page,context);
     await expect(cartPage.itemName).toBeVisible();
     await expect(cartPage.quantity).toHaveValue('2');
   });
 
-  test.fail('Review and manage the shopping cart @web', async ({ page }) => {
-    const cartPage = await configureBannerAndOpenCart(page);
+  test.fail('Review and manage the shopping cart @web', async ({ page,context }) => {
+    const cartPage = await configureBannerAndOpenCart(page,context);
     await expect(cartPage.itemName).toBeVisible();
 
     await cartPage.increaseQuantity();
@@ -82,16 +82,16 @@ test.describe('BannerBuzz Core User Operations @web', () => {
     await cartPage.removeItem();
     await expect(cartPage.emptyCart).toBeVisible();
 
-    const restoredCartPage = await configureBannerAndOpenCart(page);
+    const restoredCartPage = await configureBannerAndOpenCart(page,context);
     await restoredCartPage.proceedToCheckout();
-    await expect(new BannerBuzzCheckoutPage(page).checkoutHeading).toBeVisible();
+    await expect(new BannerBuzzCheckoutPage(page,context).checkoutHeading).toBeVisible();
   });
 
-  test('Validate guest checkout without placing a real order @web', async ({ page }) => {
-    const cartPage = await configureBannerAndOpenCart(page);
+  test('Validate guest checkout without placing a real order @web', async ({ page ,context}) => {
+    const cartPage = await configureBannerAndOpenCart(page,context);
     await cartPage.proceedToCheckout();
 
-    const checkoutPage = new BannerBuzzCheckoutPage(page);
+    const checkoutPage = new BannerBuzzCheckoutPage(page,context);
     await expect(checkoutPage.checkoutHeading).toBeVisible();
 
     await checkoutPage.submitOrder();

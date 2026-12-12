@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../com.base/BasePage';
 
 export class ProductCatalogPage extends BasePage {
@@ -9,8 +9,8 @@ export class ProductCatalogPage extends BasePage {
   readonly paginationLinks: Locator;
   readonly activePageLink: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.tableHeading = page.getByRole('heading', { name: 'Pagination Web Table' });
     this.productTable = page.locator('#productTable');
     this.productRows = this.productTable.locator('tbody tr');
@@ -20,9 +20,9 @@ export class ProductCatalogPage extends BasePage {
   }
 
   async open(): Promise<void> {
-    await this.webUtil.openUrl('https://testautomationpractice.blogspot.com/');
-    await this.webUtil.waitForVisibility(this.tableHeading, 'Pagination Web Table heading');
-    await this.webUtil.waitForVisibility(this.productTable, 'Product catalog table');
+    await this.webutil.openUrl('https://testautomationpractice.blogspot.com/');
+    await this.webutil.waitForVisibility(this.tableHeading, 'Pagination Web Table heading');
+    await this.webutil.waitForVisibility(this.productTable, 'Product catalog table');
   }
 
   async goToPage(pageNumber: number): Promise<void> {
@@ -30,8 +30,8 @@ export class ProductCatalogPage extends BasePage {
       .locator('#pagination')
       .getByRole('link', { name: String(pageNumber), exact: true });
 
-    await this.webUtil.click(pageLink, `Catalog page ${pageNumber}`);
-    await this.webUtil.waitForTextPresent(
+    await this.webutil.click(pageLink, `Catalog page ${pageNumber}`);
+    await this.webutil.waitForTextPresent(
       this.activePageLink,
       String(pageNumber),
       `Active catalog page ${pageNumber}`
@@ -45,14 +45,14 @@ export class ProductCatalogPage extends BasePage {
   }
 
   async selectProduct(productId: number): Promise<void> {
-    await this.webUtil.check(
+    await this.webutil.check(
       this.getProductRow(productId).locator('input[type="checkbox"]'),
       `Product ${productId}`
     );
   }
 
   async deselectProduct(productId: number): Promise<void> {
-    await this.webUtil.uncheckAllCheckBoxes(
+    await this.webutil.uncheckAllCheckBoxes(
       this.getProductRow(productId).locator('input[type="checkbox"]'),
       `Product ${productId}`
     );

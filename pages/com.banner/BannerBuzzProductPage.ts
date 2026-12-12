@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BannerBuzzBasePage } from './BannerBuzzBasePage';
 import { WebUtil } from '../../utils/webutils';
 
@@ -20,8 +20,8 @@ export class BannerBuzzProductPage extends BannerBuzzBasePage {
   readonly skipDesign: Locator;
   readonly goToCart: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.page = page;
     this.webutil = new WebUtil(page);
     this.title = page.getByRole('heading', {

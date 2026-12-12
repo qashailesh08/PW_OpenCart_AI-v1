@@ -5,7 +5,7 @@ import{LoginPage} from "../../../pages/com.web.practice/LoginPage";
 const appUrl = process.env.WEB_APP_URL ?? 'http://localhost/opencartsite/';
 
 test.describe('Customer sign in @web', () => {
-  test('signs in with configured customer credentials @web,@e2e', async ({ page }) => {
+  test('signs in with configured customer credentials @web,@e2e', async ({ page ,context}) => {
     const email = process.env.OPENCART_EMAIL ?? process.env.APP_EMAIL;
     const password = process.env.OPENCART_PASSWORD ?? process.env.APP_PASSWORD;
 
@@ -15,7 +15,7 @@ test.describe('Customer sign in @web', () => {
       );
     }
 
-    const loginPage = new LoginPage(page);
+    const loginPage = new LoginPage(page,context);
     await loginPage.openLoginPage(appUrl);
     await expect(loginPage.wishListLink).toBeVisible();
     await expect(loginPage.cartSummaryButton).toBeVisible();

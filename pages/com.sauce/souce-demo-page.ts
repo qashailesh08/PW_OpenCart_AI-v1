@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { BrowserContext, expect, type Locator, type Page } from '@playwright/test';
 import { BasePage } from '../com.base/BasePage';
 import { env } from '../../config/env';
 export class SouceDemo extends BasePage {
@@ -11,8 +11,8 @@ export class SouceDemo extends BasePage {
     readonly productDisplayed: Locator;
     readonly categerys: Locator;
 
-    constructor(page: Page) {
-        super(page);
+    constructor(page: Page,context:BrowserContext) {
+        super(page,context);
         this.username = page.locator("//input[@id='user-name']");
         this.password = page.locator("//input[@id='password']");
         this.loginButton = page.locator("//input[@id='login-button']");
@@ -24,13 +24,13 @@ export class SouceDemo extends BasePage {
     }
     // }
     public async openHomePage() {
-        await this.webUtil.openUrl(env.saucedemo.baseUrl);
+        await this.webutil.openUrl(env.saucedemo.baseUrl);
     }
     // Login using valid credentials.
     public async validLogin(user: string, password: string) {
-        await this.webUtil.inputValue(this.username, user, "User Name");
-        await this.webUtil.inputValue(this.password, password, "Password");
-        await this.webUtil.click(this.loginButton, "Login Button");
+        await this.webutil.inputValue(this.username, user, "User Name");
+        await this.webutil.inputValue(this.password, password, "Password");
+        await this.webutil.click(this.loginButton, "Login Button");
     }
     // Logs in with credentials from .env
     public async loginWithEnvUser() {
@@ -65,14 +65,14 @@ export class SouceDemo extends BasePage {
     }
     // Z to A
     public async categoryFilter() {
-        await this.webUtil.click(this.categerys, "Z-A")
-        await this.webUtil.selectByVisibleText(this.categerys, "Name (Z to A)", "cate1")
+        await this.webutil.click(this.categerys, "Z-A")
+        await this.webutil.selectByVisibleText(this.categerys, "Name (Z to A)", "cate1")
     }
 
     // high - low
     public async pricefilter() {
-        await this.webUtil.click(this.categerys, "Z-A");
-        await this.webUtil.selectByVisibleText(this.categerys, "Price (high to low)", "Hight to low")
+        await this.webutil.click(this.categerys, "Z-A");
+        await this.webutil.selectByVisibleText(this.categerys, "Price (high to low)", "Hight to low")
 
     }
 

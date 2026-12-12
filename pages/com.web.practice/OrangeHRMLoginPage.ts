@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export class OrangeHRMLoginPage extends BasePage {
@@ -8,8 +8,8 @@ export class OrangeHRMLoginPage extends BasePage {
   readonly adminLink: Locator;
   readonly systemUsersHeading: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.usernameInput = page.getByPlaceholder('Username');
     this.passwordInput = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login', exact: true });
@@ -18,21 +18,21 @@ export class OrangeHRMLoginPage extends BasePage {
   }
 
   async openLoginPage(): Promise<void> {
-    await this.webUtil.openUrl(
+    await this.webutil.openUrl(
       'https://opensource-demo.orangehrmlive.com/web/index.php/auth/login'
     );
-    await this.webUtil.waitForVisibility(this.usernameInput, 'Username field');
+    await this.webutil.waitForVisibility(this.usernameInput, 'Username field');
   }
 
   async signIn(username: string, password: string): Promise<void> {
-    await this.webUtil.inputValue(this.usernameInput, username, 'Username');
-    await this.webUtil.inputValue(this.passwordInput, password, 'Password');
-    await this.webUtil.click(this.loginButton, 'Login button');
-    await this.webUtil.waitForVisibility(this.adminLink, 'Admin navigation link');
+    await this.webutil.inputValue(this.usernameInput, username, 'Username');
+    await this.webutil.inputValue(this.passwordInput, password, 'Password');
+    await this.webutil.click(this.loginButton, 'Login button');
+    await this.webutil.waitForVisibility(this.adminLink, 'Admin navigation link');
   }
 
   async openAdmin(): Promise<void> {
-    await this.webUtil.click(this.adminLink, 'Admin navigation link');
-    await this.webUtil.waitForVisibility(this.systemUsersHeading, 'System Users heading');
+    await this.webutil.click(this.adminLink, 'Admin navigation link');
+    await this.webutil.waitForVisibility(this.systemUsersHeading, 'System Users heading');
   }
 }

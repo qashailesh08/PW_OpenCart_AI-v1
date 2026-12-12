@@ -1,4 +1,4 @@
-import type { Locator, Page } from '@playwright/test';
+import type { BrowserContext, Locator, Page } from '@playwright/test';
 import { BasePage } from '../../pages/com.base/BasePage';
 
 export class BannerBuzzCartPage extends BasePage {
@@ -14,8 +14,8 @@ export class BannerBuzzCartPage extends BasePage {
   readonly emptyCart: Locator;
   readonly proceedToCheckoutButton: Locator;
 
-  constructor(page: Page) {
-    super(page);
+  constructor(page: Page,context:BrowserContext) {
+    super(page,context);
     this.cartHeading = page.getByText('Shopping Cart', { exact: false }).first();
     this.itemName = page.getByText('Custom Vinyl Banners', { exact: true }).first();
     this.quantity = page.locator('input[name="quantity"]');
@@ -30,23 +30,23 @@ export class BannerBuzzCartPage extends BasePage {
   }
 
   async increaseQuantity(): Promise<void> {
-    await this.webUtil.jsClick(this.increaseQuantityButton, 'Increase cart quantity');
+    await this.webutil.jsClick(this.increaseQuantityButton, 'Increase cart quantity');
   }
 
   async applyCoupon(code: string): Promise<void> {
-    await this.webUtil.click(this.coupon, 'Coupon');
-    await this.webUtil.inputValue(this.couponInput, code, 'Coupon code');
-    await this.webUtil.click(this.applyCouponButton, 'Apply coupon');
+    await this.webutil.click(this.coupon, 'Coupon');
+    await this.webutil.inputValue(this.couponInput, code, 'Coupon code');
+    await this.webutil.click(this.applyCouponButton, 'Apply coupon');
   }
 
   async removeItem(): Promise<void> {
-    await this.webUtil.jsClick(this.removeButton, 'Remove cart item');
-    await this.webUtil.waitForVisibility(this.emptyCart, 'Empty cart');
+    await this.webutil.jsClick(this.removeButton, 'Remove cart item');
+    await this.webutil.waitForVisibility(this.emptyCart, 'Empty cart');
   }
 
   async proceedToCheckout(): Promise<void> {
-    await this.webUtil.click(this.proceedToCheckoutButton, 'Proceed to Checkout');
-    await this.webUtil.waitForVisibility(
+    await this.webutil.click(this.proceedToCheckoutButton, 'Proceed to Checkout');
+    await this.webutil.waitForVisibility(
       this.page.getByRole('heading', { name: 'Checkout As Guest' }),
       'Checkout As Guest heading'
     );
