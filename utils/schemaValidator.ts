@@ -15,7 +15,6 @@ export class SchemaValidator {
     if (!isValid) {
       console.log('Schema validation errors:', JSON.stringify(validate.errors, null, 2));
     }
-
     return isValid;
   }
 }
