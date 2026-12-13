@@ -427,6 +427,7 @@ promtps/
 |── fakestore_api_test_prompts.md
 |── db_test_prompt.md
 └── utilitis_prompt.md
+
 ```
 
 ---
@@ -463,6 +464,7 @@ utils/
 └── DataReader.ts
 └── dbClient.ts
 └── helper.ts
+└── webutils.ts
 ```
 
 ---
@@ -580,6 +582,8 @@ Update `package.json` to add the following custom scripts for running tagged tes
 
 ```json
 "scripts": {
+    "test:all":"playwright test",
+    "test:critical": "playwright test --grep @critical",
     "test:api": "playwright test --grep @api",
     "test:web": "playwright test --grep @web",
     "test:master": "playwright test --grep @master",
@@ -605,6 +609,8 @@ Update `package.json` to add the following custom scripts for running tagged tes
 | `npm run test:datadriven`    | Run tests tagged with `@datadriven`           |
 | `npm run test:master:headed` | Run tests taggedwith `@master` in headed mode |
 | `npm run test:sanity:debug`  | Run tests tagged with `@sanity` in debug mode |
+| `npm run test:all`           | Run all test from tests                                        |
+| `npm run test:critical`      | Run tests tagged with `@critical`             |
 
 ## Run the Tests
 

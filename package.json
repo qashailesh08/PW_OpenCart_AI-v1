@@ -4,6 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "test:my": "playwright test --grep @family",
     "test:all": "npx playwright test",
     "test:api": "playwright test --grep @api",
     "test:flikart": "playwright test --grep @flikart",

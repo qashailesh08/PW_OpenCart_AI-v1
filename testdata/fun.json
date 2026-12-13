@@ -1,0 +1,17 @@
+{
+    "profile":{
+        "firstname":"shailesh",
+        "lastname":"patel",
+        "job":"senior qa engineer",
+        "status":"active",
+        "company":"UltraLink IT Solutions llp",
+        "location":"ahmebebad"
+    },
+    "family":{
+        "mother":"Hema Patel",
+        "Father":"Vijay Bahadur Patel",
+        "brother":4,
+        "sister-in-low":1,
+        "sons":2
+    }
+}
