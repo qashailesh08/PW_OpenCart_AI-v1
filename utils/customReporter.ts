@@ -1,7 +1,7 @@
 /**
  * Custom Reporter for Playwright
- * @author Pavan @SDET-QA
- * @website https://pavanonlinetrainings.com
+ * @author Shailesh @SDET-QA
+ * @website 
  * @version 1.0.0
  * @description Custom HTML Reporter for Playwright Test Automation Framework
  */
@@ -15,7 +15,6 @@ import {
     TestResult,
     TestStep,
 } from '@playwright/test/reporter';
-import { Buffer } from 'buffer';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -121,7 +120,7 @@ class CustomReporter implements Reporter {
     private config!: FullConfig;
     private startTime: Date = new Date();
     private endTime: Date = new Date();
-    private outputFile: string = 'custom-report/appResults.html';
+    private outputFile: string = 'custom-report/index.html';
     private runId: string = '';
     private testStepsMap: Map<string, StepData[]> = new Map();
     private testStartTimeMap: Map<string, number> = new Map();
@@ -922,7 +921,7 @@ class CustomReporter implements Reporter {
             // Check if this log mentions any step title
             for (let stepIndex = 0; stepIndex < testSteps.length; stepIndex++) {
                 if (stepTitlePatterns[stepIndex].test(log)) {
-                    testSteps[stepIndex].consoleLogs!.push(log); 
+                    testSteps[stepIndex].consoleLogs!.push(log);
                     assignedLogs[logIndex] = true;
                     break;
                 }
@@ -1057,7 +1056,7 @@ class CustomReporter implements Reporter {
     </div>
 
     <footer class="report-footer">
-        <p>Designed by <a>Shailesh</a>@<a>SDET-QA</a></p>
+        <p>Designed by <a href="https://pavanonlinetrainings.com" target="_blank"> Pavan</a> @ <a href="https://youtube.com/@sdetpavan/" target="_blank">SDET-QA</a></p>
     </footer>
 
     <script>

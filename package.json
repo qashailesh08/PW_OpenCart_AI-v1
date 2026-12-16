@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:my": "playwright test --grep @family",
     "test:all": "npx playwright test",
+    "test:fun":"playwright test --grep @functional",
     "test:api": "playwright test --grep @api",
     "test:flikart": "playwright test --grep @flikart",
     "test:web": "playwright test --grep @web",
@@ -15,7 +15,7 @@
     "test:e2e": "playwright test --grep @e2e",
     "test:datadriven": "playwright test --grep @datadriven",
     "test:critical": "npx playwright test --grep @critical",
-    "test:master:headed": "playwright test --grep @sanity --headed",
+    "test:master:headed": "playwright test --grep @master --headed",
     "test:sanity:debug": "playwright test --grep @sanity --debug"
   },
   "keywords": [],

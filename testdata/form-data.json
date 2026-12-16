@@ -1,0 +1,18 @@
+{
+  "url": "https://testautomationpractice.blogspot.com/",
+  "name": "Shailesh Patel",
+  "email": "shailesh@example.com",
+  "phone": "9876543210",
+  "address": "123 Automation Street, Pune",
+  "gender": "male",
+  "days": ["monday", "friday"],
+  "country": "india",
+  "colors": ["red", "blue"],
+  "animal": "dog",
+  "datePicker1": "12/14/2026",
+  "datePicker2Day": "14",
+  "datePicker2Value": "14/12/2026",
+  "startDate": "2026-12-14",
+  "endDate": "2026-12-31",
+  "dateRangeResult": "You selected a range of 17 days."
+}
