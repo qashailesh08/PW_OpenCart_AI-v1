@@ -243,8 +243,6 @@ pipeline {
             </p>
         """,
         to: "${env.EMAIL_TO}",
-        cc: "${env.EMAIL_CC}",
-        bcc: "${env.EMAIL_BCC}",
         from: "${env.EMAIL_FROM}",
         replyTo: "${env.EMAIL_FROM}",
         mimeType: "text/html",
