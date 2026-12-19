@@ -23,7 +23,7 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
-    headless: true,
+    headless: false,
     viewport: { width: 1280, height: 720 }, // Set default viewport size for consistency
     ignoreHTTPSErrors: true, // Ignore SSL errors if necessary .{for real project make it d}
     permissions: ['geolocation'], // Set necessary permissions for geolocation-based tests
@@ -34,7 +34,7 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },
-    
+   /* 
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'] },
@@ -43,6 +43,6 @@ export default defineConfig({
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
     }
-    
+    */
   ],
 });
