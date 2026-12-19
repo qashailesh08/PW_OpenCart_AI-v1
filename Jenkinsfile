@@ -166,16 +166,12 @@ pipeline {
       description: 'Run tests in headless or headed mode'
     )
   }
-  environment {
+ environment {
     NODE_ENV = 'test'
     CI = '1'
-
-    // ===== Email recipients (comma se separate karo) =====
-    EMAIL_TO  = "engineershailesh226@gmail.com, qa.shailesh08@gmail.com,"
-    EMAIL_CC  = "qa.shailesh08@gmail.com"
-    EMAIL_BCC = ""   // optional: hidden copy ke liye
+    EMAIL_TO   = "qa.shailesh08@gmail.com, engineershailesh226@gmail.com, cc:shailesh.patel933582@gmail.com"
     EMAIL_FROM = "shailesh.patel933582@gmail.com"
-  }
+}
   
   stages {
     stage('🔄 Checkout') {
